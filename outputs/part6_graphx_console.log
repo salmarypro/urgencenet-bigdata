@@ -1,0 +1,68 @@
+>> compilation (Scala 2.12 / Spark GraphX)
+>> exécution sur spark://127.0.0.1:7077 avec lake=file:///home/claude/urgencenet/lake_local
+26/11/25 00:26:00 INFO SparkContext: Running Spark version 3.5.3
+26/11/25 00:26:00 INFO SparkContext: OS info Linux, 6.18.44-fc-v880, amd64
+26/11/25 00:26:00 INFO SparkContext: Java version 21.0.13.1
+26/11/25 00:26:00 INFO ResourceUtils: ==============================================================
+26/11/25 00:26:00 INFO ResourceUtils: No custom resources configured for spark.driver.
+26/11/25 00:26:00 INFO ResourceUtils: ==============================================================
+26/11/25 00:26:00 INFO SparkContext: Submitted application: UrgenceNet-Part6-GraphX
+26/11/25 00:26:00 INFO ResourceProfile: Default ResourceProfile created, executor resources: Map(memory -> name: memory, amount: 512, script: , vendor: , offHeap -> name: offHeap, amount: 0, script: , vendor: ), task resources: Map(cpus -> name: cpus, amount: 1.0)
+26/11/25 00:26:00 INFO ResourceProfile: Limiting resource is cpu
+26/11/25 00:26:00 INFO ResourceProfileManager: Added ResourceProfile id: 0
+26/11/25 00:26:00 INFO SecurityManager: Changing view acls to: root
+26/11/25 00:26:00 INFO SecurityManager: Changing modify acls to: root
+26/11/25 00:26:00 INFO SecurityManager: Changing view acls groups to: 
+26/11/25 00:26:00 INFO SecurityManager: Changing modify acls groups to: 
+26/11/25 00:26:00 INFO SecurityManager: SecurityManager: authentication disabled; ui acls disabled; users with view permissions: root; groups with view permissions: EMPTY; users with modify permissions: root; groups with modify permissions: EMPTY
+26/11/25 00:26:00 INFO Utils: Successfully started service 'sparkDriver' on port 7078.
+26/11/25 00:26:00 INFO SparkEnv: Registering MapOutputTracker
+26/11/25 00:26:01 INFO SparkEnv: Registering BlockManagerMaster
+26/11/25 00:26:01 INFO BlockManagerMasterEndpoint: Using org.apache.spark.storage.DefaultTopologyMapper for getting topology information
+26/11/25 00:26:01 INFO BlockManagerMasterEndpoint: BlockManagerMasterEndpoint up
+26/11/25 00:26:01 INFO SparkEnv: Registering BlockManagerMasterHeartbeat
+26/11/25 00:26:01 INFO DiskBlockManager: Created local directory at /tmp/blockmgr-d109dfd5-468a-4317-807f-e64dc519374f
+26/11/25 00:26:01 INFO MemoryStore: MemoryStore started with capacity 434.4 MiB
+26/11/25 00:26:01 INFO SparkEnv: Registering OutputCommitCoordinator
+26/11/25 00:26:01 INFO JettyUtils: Start Jetty 0.0.0.0:4040 for SparkUI
+26/11/25 00:26:01 INFO Utils: Successfully started service 'SparkUI' on port 4040.
+26/11/25 00:26:01 INFO SparkContext: Added JAR file:/home/claude/urgencenet/graphx/target/urgencenet-graphx.jar at spark://127.0.0.1:7078/jars/urgencenet-graphx.jar with timestamp 1795566360578
+26/11/25 00:26:01 INFO StandaloneAppClient$ClientEndpoint: Connecting to master spark://127.0.0.1:7077...
+26/11/25 00:26:01 INFO TransportClientFactory: Successfully created connection to /127.0.0.1:7077 after 26 ms (0 ms spent in bootstraps)
+26/11/25 00:26:01 INFO StandaloneSchedulerBackend: Connected to Spark cluster with app ID app-20261125002601-0014
+26/11/25 00:26:01 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261125002601-0014/0 on worker-20261125000039-127.0.0.1-45195 (127.0.0.1:45195) with 1 core(s)
+26/11/25 00:26:01 INFO StandaloneSchedulerBackend: Granted executor ID app-20261125002601-0014/0 on hostPort 127.0.0.1:45195 with 1 core(s), 512.0 MiB RAM
+26/11/25 00:26:01 INFO StandaloneAppClient$ClientEndpoint: Executor added: app-20261125002601-0014/1 on worker-20261125000039-127.0.0.1-35405 (127.0.0.1:35405) with 1 core(s)
+26/11/25 00:26:01 INFO StandaloneSchedulerBackend: Granted executor ID app-20261125002601-0014/1 on hostPort 127.0.0.1:35405 with 1 core(s), 512.0 MiB RAM
+26/11/25 00:26:01 INFO Utils: Successfully started service 'org.apache.spark.network.netty.NettyBlockTransferService' on port 7079.
+26/11/25 00:26:01 INFO NettyBlockTransferService: Server created on 127.0.0.1 0.0.0.0:7079
+26/11/25 00:26:01 INFO BlockManager: Using org.apache.spark.storage.RandomBlockReplicationPolicy for block replication policy
+26/11/25 00:26:01 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261125002601-0014/1 is now RUNNING
+26/11/25 00:26:01 INFO StandaloneAppClient$ClientEndpoint: Executor updated: app-20261125002601-0014/0 is now RUNNING
+26/11/25 00:26:01 INFO BlockManagerMaster: Registering BlockManager BlockManagerId(driver, 127.0.0.1, 7079, None)
+26/11/25 00:26:01 INFO BlockManagerMasterEndpoint: Registering block manager 127.0.0.1:7079 with 434.4 MiB RAM, BlockManagerId(driver, 127.0.0.1, 7079, None)
+26/11/25 00:26:01 INFO BlockManagerMaster: Registered BlockManager BlockManagerId(driver, 127.0.0.1, 7079, None)
+26/11/25 00:26:01 INFO BlockManager: Initialized BlockManager: BlockManagerId(driver, 127.0.0.1, 7079, None)
+26/11/25 00:26:02 INFO StandaloneSchedulerBackend: SchedulerBackend is ready for scheduling beginning after reached minRegisteredResourcesRatio: 0.0
+sommets : 7422
+graphe complet : 7422 sommets, 25387 ar?tes
+[temps GraphX] degrees (graphe complet)                 0.58 s
+  type PATIENT   :  7358 sommets, degr? moyen 3.35, max 24
+  type SERVICE   :    24 sommets, degr? moyen 513.96, max 1713
+  type FACILITY  :    40 sommets, degr? moyen 345.43, max 1081
+transferts inter-groupes (GraphX) :
++--------------+--------------+----------------+---+
+|src_group     |dst_group     |dst_type        |n  |
++--------------+--------------+----------------+---+
+|GHT-Atlantique|GHT-Nord      |CHU             |14 |
+|GHT-Atlantique|GHT-Sud       |CHU             |4  |
+|GHT-Nord      |GHT-Atlantique|CENTRE_SANTE    |1  |
+|GHT-Nord      |GHT-Atlantique|CHU             |6  |
+|GHT-Nord      |GHT-Atlantique|HOPITAL_REGIONAL|9  |
+|GHT-Nord      |GHT-Sud       |CHU             |7  |
+|GHT-Sud       |GHT-Atlantique|CHU             |3  |
+|GHT-Sud       |GHT-Nord      |CHU             |11 |
++--------------+--------------+----------------+---+
+  total = 55 dont vers un non-CHU = 10
+=== GHT-Atlantique : 14 ?tablissements, 45 liens orient?s distincts ===
+[temps GraphX] GHT-Atlantique inDegrees/outDegrees      0.25 s

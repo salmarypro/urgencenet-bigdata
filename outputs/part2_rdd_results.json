@@ -1,0 +1,108 @@
+{
+  "history_path": "s3a://lake/bronze/history/urgences_history.jsonl",
+  "timings_s": {
+    "count_events": 5.47,
+    "care_by_city": 2.294,
+    "wait_by_city": 1.451,
+    "prio_counts": 2.535,
+    "top5_facilities": 1.321,
+    "pipeline_complet_rdd (care+moyenne/ville, relecture du fichier)": 2.376
+  },
+  "n_events": 50000,
+  "care_by_city": [
+    [
+      "Casablanca",
+      4612
+    ],
+    [
+      "Marrakech",
+      2936
+    ],
+    [
+      "Rabat",
+      2642
+    ],
+    [
+      "Tanger",
+      2190
+    ]
+  ],
+  "wait_by_city": [
+    [
+      "Casablanca",
+      44.1
+    ],
+    [
+      "Marrakech",
+      45.56
+    ],
+    [
+      "Rabat",
+      47.45
+    ],
+    [
+      "Tanger",
+      43.82
+    ]
+  ],
+  "priority": [
+    [
+      1,
+      450
+    ],
+    [
+      2,
+      1529
+    ],
+    [
+      3,
+      4446
+    ],
+    [
+      4,
+      4349
+    ],
+    [
+      5,
+      1977
+    ]
+  ],
+  "top5": [
+    [
+      "F-015",
+      993
+    ],
+    [
+      "F-001",
+      827
+    ],
+    [
+      "F-032",
+      680
+    ],
+    [
+      "F-024",
+      552
+    ],
+    [
+      "F-012",
+      512
+    ]
+  ],
+  "lineage": "(2) PythonRDD[26] at collect at /workspace/src/part2_rdd/rdd_batch.py:49 []\n |  MapPartitionsRDD[9] at mapPartitions at PythonRDD.scala:160 []\n |  ShuffledRDD[8] at partitionBy at NativeMethodAccessorImpl.java:0 []\n +-(2) PairwiseRDD[7] at aggregateByKey at /workspace/src/part2_rdd/rdd_batch.py:34 []\n    |  PythonRDD[6] at aggregateByKey at /workspace/src/part2_rdd/rdd_batch.py:34 []\n    |  s3a://lake/bronze/history/urgences_history.jsonl MapPartitionsRDD[1] at textFile at NativeMethodAccessorImpl.java:0 []\n    |  s3a://lake/bronze/history/urgences_history.jsonl HadoopRDD[0] at textFile at NativeMethodAccessorImpl.java:0 []",
+  "dedup": {
+    "events_before": 50000,
+    "events_after": 49011,
+    "care_before": 12380,
+    "care_after": 12145
+  },
+  "default_parallelism": 4,
+  "spark_ui": {
+    "jobs": 15,
+    "stages_complete": 27,
+    "stages_skipped": 3,
+    "tasks": 54,
+    "shuffle_write_bytes": 2609360,
+    "shuffle_read_bytes": 5214548
+  }
+}

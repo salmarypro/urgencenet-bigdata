@@ -1,0 +1,11 @@
+{
+  "replayed": 50000,
+  "silver_rows": 49011,
+  "silver_distinct": 49011,
+  "expected_distinct": 49011,
+  "gold_rows": 22758,
+  "silver_arrived": 12477,
+  "silver_care": 12145,
+  "gold_arrivals": 12464,
+  "gold_care": 12115
+}

@@ -1,0 +1,116 @@
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=43713 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+Picked up JAVA_TOOL_OPTIONS: -Djavax.net.ssl.trustStore=/etc/ssl/certs/java/cacerts -Djavax.net.ssl.trustStoreType=JKS -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=43713 -Dhttp.nonProxyHosts=localhost|127.0.0.1|::1|127.*|0.*|::|169.254.*|api.anthropic.com|api-staging.anthropic.com|api-pr-preview.anthropic.com|mcp-proxy.anthropic.com|mcp-proxy-staging.anthropic.com|registry.npmjs.org|jsr.io|npm.jsr.io|pypi.org|files.pythonhosted.org|index.crates.io|proxy.golang.org|host.docker.internal|10.*|172.16.*|172.17.*|172.18.*|172.19.*|172.20.*|172.21.*|172.22.*|172.23.*|172.24.*|172.25.*|172.26.*|172.27.*|172.28.*|172.29.*|172.30.*|172.31.*|192.168.*|100.64.0.0/10|*.svc.cluster.local|*.svc.cluster.local -Djdk.http.auth.tunneling.disabledSchemes= -Djdk.http.auth.proxying.disabledSchemes=
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock
+26/11/25 19:12:36 WARN Utils: Your hostname, vm resolves to a loopback address: 127.0.0.1; using 192.0.2.2 instead (on interface eth0)
+26/11/25 19:12:36 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+Setting default log level to "WARN".
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+26/11/25 19:12:37 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+
+[R6] transferts incohérents écartés : 7
++---------+----------+-----+-----+-------------------+--------------------+
+|visit_id |patient_id|src  |dst  |event_time         |dq_reason           |
++---------+----------+-----+-----+-------------------+--------------------+
+|V-0002112|P-14131   |F-015|F-042|2026-11-10 10:28:33|DESTINATION_INCONNUE|
+|V-0002510|P-18788   |F-019|F-019|2026-11-10 13:30:22|AUTO_TRANSFERT      |
+|V-0004907|P-10508   |F-034|F-045|2026-11-11 23:52:46|DESTINATION_INCONNUE|
+|V-0006286|P-16661   |F-001|F-001|2026-11-12 17:31:25|AUTO_TRANSFERT      |
+|V-0007756|P-19439   |F-014|F-045|2026-11-13 12:02:54|DESTINATION_INCONNUE|
+|V-0010280|P-05823   |F-001|F-001|2026-11-14 23:24:57|AUTO_TRANSFERT      |
+|V-0011001|P-11073   |F-015|F-046|2026-11-15 09:21:14|DESTINATION_INCONNUE|
++---------+----------+-----+-----+-------------------+--------------------+
+
+[R1] patients avec >= 4 transferts :
++----------+-----------+-------------------+-------------------+
+|patient_id|n_transfers|first              |last               |
++----------+-----------+-------------------+-------------------+
+|P-08942   |9          |2026-11-11 15:50:16|2026-11-15 12:47:16|
+|P-07906   |8          |2026-11-09 14:22:29|2026-11-13 07:55:04|
+|P-17645   |4          |2026-11-10 12:27:53|2026-11-12 21:13:54|
++----------+-----------+-------------------+-------------------+
+
+[R2] boucles A->B->A : 34 au total, dont 10 entre deux non-CHU (retenues)
++----------+-----+-----+----------------+----------------+-------------------+-------------------+
+|patient_id|a    |b    |a_type          |b_type          |t_ab               |t_ba               |
++----------+-----+-----+----------------+----------------+-------------------+-------------------+
+|P-09836   |F-014|F-005|HOPITAL_REGIONAL|CLINIQUE        |2026-11-09 16:52:31|2026-11-09 19:37:49|
+|P-00521   |F-014|F-005|HOPITAL_REGIONAL|CLINIQUE        |2026-11-10 13:16:00|2026-11-10 15:19:48|
+|P-16713   |F-014|F-005|HOPITAL_REGIONAL|CLINIQUE        |2026-11-11 11:40:03|2026-11-11 13:45:45|
+|P-04264   |F-014|F-005|HOPITAL_REGIONAL|CLINIQUE        |2026-11-11 22:25:07|2026-11-11 23:45:31|
+|P-17645   |F-014|F-005|HOPITAL_REGIONAL|CLINIQUE        |2026-11-12 19:47:54|2026-11-12 21:13:54|
+|P-15713   |F-014|F-005|HOPITAL_REGIONAL|CLINIQUE        |2026-11-13 16:13:58|2026-11-13 18:08:36|
+|P-15713   |F-005|F-014|CLINIQUE        |HOPITAL_REGIONAL|2026-11-13 18:08:36|2026-11-13 21:27:18|
+|P-03385   |F-014|F-005|HOPITAL_REGIONAL|CLINIQUE        |2026-11-14 11:25:19|2026-11-14 13:38:52|
+|P-03385   |F-005|F-014|CLINIQUE        |HOPITAL_REGIONAL|2026-11-14 13:38:52|2026-11-14 15:57:38|
+|P-15816   |F-014|F-005|HOPITAL_REGIONAL|CLINIQUE        |2026-11-15 04:30:54|2026-11-15 06:18:07|
++----------+-----+-----+----------------+----------------+-------------------+-------------------+
+
+[R3] part des transferts intra-groupe reçus par établissement non-CHU (top 6) :
++--------------+-----+-------------------------------+----------------+----+-------+-----+
+|dst_group     |dst  |name                           |dst_type        |n_in|n_group|share|
++--------------+-----+-------------------------------+----------------+----+-------+-----+
+|GHT-Nord      |F-027|Clinique Marshan               |CLINIQUE        |52  |191    |0.272|
+|GHT-Sud       |F-032|Hôpital régional Daoudiate     |HOPITAL_REGIONAL|25  |129    |0.194|
+|GHT-Sud       |F-033|Hôpital régional Massira       |HOPITAL_REGIONAL|17  |129    |0.132|
+|GHT-Atlantique|F-012|Hôpital régional Hay Hassani   |HOPITAL_REGIONAL|24  |200    |0.12 |
+|GHT-Atlantique|F-013|Hôpital régional Sidi Bernoussi|HOPITAL_REGIONAL|22  |200    |0.11 |
+|GHT-Atlantique|F-014|Hôpital régional Aïn Sebaâ     |HOPITAL_REGIONAL|20  |200    |0.1  |
++--------------+-----+-------------------------------+----------------+----+-------+-----+
+only showing top 6 rows
+
+[R4] transferts inter-groupes vers un non-CHU, par couple :
+26/11/25 19:12:56 WARN GarbageCollectionMetrics: To enable non-built-in garbage collector(s) List(G1 Concurrent GC), users should configure it(them) to spark.eventLog.gcMetrics.youngGenerationGarbageCollectors or spark.eventLog.gcMetrics.oldGenerationGarbageCollectors
++-----+-----+--------+----------------+---+--------+
+|src  |dst  |src_type|dst_type        |n  |patients|
++-----+-----+--------+----------------+---+--------+
+|F-026|F-013|CLINIQUE|HOPITAL_REGIONAL|8  |8       |
+|F-015|F-014|CHU     |HOPITAL_REGIONAL|1  |1       |
+|F-015|F-010|CHU     |CENTRE_SANTE    |1  |1       |
++-----+-----+--------+----------------+---+--------+
+
+[R4] dont 2 transferts sont un retour vers l'établissement d'origine (cas légitime)
+[R5] règle naïve (>= 4 établissements) : 165 patients ; règle retenue (>= 3 établissements ET >= 8 passages) :
+[R5] patients avec admissions spontanées dans >= 3 établissements :
++----------+------------+--------+
+|patient_id|n_facilities|n_visits|
++----------+------------+--------+
+|P-13872   |4           |12      |
+|P-05364   |7           |9       |
++----------+------------+--------+
+
++------------+-----+
+|n_facilities|count|
++------------+-----+
+|           1| 4607|
+|           2| 1955|
+|           3|  631|
+|           4|  135|
+|           5|   27|
+|           6|    2|
+|           7|    1|
++------------+-----+
+
+
+=== Évaluation des règles contre les scénarios cachés du générateur ===
+R1_chain_patients    signalés= 3 attendus=2 VP=2 précision=0.667 rappel=1.0 faux positifs=['P-17645'] manqués=[]
+R2_loop_pair         signalés= 2 attendus=2 VP=2 précision=1.0 rappel=1.0 faux positifs=[] manqués=[]
+R3_hub               signalés= 1 attendus=1 VP=1 précision=1.0 rappel=1.0 faux positifs=[] manqués=[]
+R4_cross_non_chu     signalés= 3 attendus=1 VP=1 précision=0.333 rappel=1.0 faux positifs=["('F-015', 'F-010')", "('F-015', 'F-014')"] manqués=[]
+R5_nomad_patient     signalés= 2 attendus=1 VP=1 précision=0.5 rappel=1.0 faux positifs=['P-05364'] manqués=[]
+R6 données : 7 transferts incohérents (AUTO_TRANSFERT, DESTINATION_INCONNUE)
++--------------+-----------------------+-----+
+|hospital_group|rule                   |count|
++--------------+-----------------------+-----+
+|GHT-Atlantique|R1_CHAINE_TRANSFERTS   |2    |
+|GHT-Atlantique|R2_BOUCLE_NON_CHU      |10   |
+|GHT-Atlantique|R5_ADMISSIONS_MULTIPLES|2    |
+|GHT-Atlantique|R6_INCOHERENCE_DONNEES |3    |
+|GHT-Nord      |R1_CHAINE_TRANSFERTS   |1    |
+|GHT-Nord      |R3_ETABLISSEMENT_AIMANT|1    |
+|GHT-Nord      |R4_INTERGROUPE_NON_CHU |3    |
+|GHT-Nord      |R6_INCOHERENCE_DONNEES |3    |
+|GHT-Sud       |R6_INCOHERENCE_DONNEES |1    |
++--------------+-----------------------+-----+
+
+[sortie] /home/claude/urgencenet/outputs/part6_anomalies_results.json

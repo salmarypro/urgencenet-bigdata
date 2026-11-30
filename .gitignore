@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+lake_local/
+graphx/target/
+graphx/project/target/
+.venv/
+.ipynb_checkpoints/
+.DS_Store

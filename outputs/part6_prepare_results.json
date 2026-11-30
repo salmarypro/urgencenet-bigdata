@@ -1,0 +1,53 @@
+{
+  "vertices": {
+    "GHT-Atlantique": {
+      "hospital_group": "GHT-Atlantique",
+      "PATIENT": 2748,
+      "FACILITY": 14,
+      "SERVICE": 8
+    },
+    "GHT-Nord": {
+      "hospital_group": "GHT-Nord",
+      "PATIENT": 2865,
+      "FACILITY": 16,
+      "SERVICE": 8
+    },
+    "GHT-Sud": {
+      "hospital_group": "GHT-Sud",
+      "PATIENT": 1745,
+      "FACILITY": 10,
+      "SERVICE": 8
+    }
+  },
+  "edges": {
+    "GHT-Atlantique": {
+      "hospital_group": "GHT-Atlantique",
+      "ADMITTED_AT": 4675,
+      "TREATED_IN": 4530,
+      "HAS_DEPARTMENT": 65,
+      "TRANSFERRED_TO": 218
+    },
+    "GHT-Nord": {
+      "hospital_group": "GHT-Nord",
+      "ADMITTED_AT": 4849,
+      "TREATED_IN": 4737,
+      "HAS_DEPARTMENT": 77,
+      "TRANSFERRED_TO": 214
+    },
+    "GHT-Sud": {
+      "hospital_group": "GHT-Sud",
+      "ADMITTED_AT": 2953,
+      "TREATED_IN": 2878,
+      "HAS_DEPARTMENT": 48,
+      "TRANSFERRED_TO": 143
+    }
+  },
+  "n_vertices": 7422,
+  "n_edges": 25387,
+  "inter_group_transfers": 55,
+  "inter_group_non_chu": 10,
+  "dq": {
+    "AUTO_TRANSFERT": 3,
+    "DESTINATION_INCONNUE": 4
+  }
+}

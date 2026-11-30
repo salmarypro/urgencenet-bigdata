@@ -1,0 +1,137 @@
+To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+événements lus : 50000 | établissements : 40
+root
+ |-- visit_id: string (nullable = true)
+ |-- patient_id: string (nullable = true)
+ |-- facility_id: string (nullable = true)
+ |-- city: string (nullable = true)
+ |-- status: string (nullable = true)
+ |-- priority: integer (nullable = true)
+ |-- wait_minutes: integer (nullable = true)
+ |-- department: string (nullable = true)
+ |-- desk_id: string (nullable = true)
+ |-- transfer_to: string (nullable = true)
+ |-- event_time: string (nullable = true)
+ |-- event_ts: timestamp (nullable = true)
+
++----------+----------------+---------------+
+|      city|prises_en_charge|attente_moyenne|
++----------+----------------+---------------+
+|Casablanca|            4612|           44.1|
+| Marrakech|            2936|          45.56|
+|     Rabat|            2642|          47.45|
+|    Tanger|            2190|          43.82|
++----------+----------------+---------------+
+
++----------+----------------+---------------+
+|      city|prises_en_charge|attente_moyenne|
++----------+----------------+---------------+
+|Casablanca|            4612|           44.1|
+| Marrakech|            2936|          45.56|
+|     Rabat|            2642|          47.45|
+|    Tanger|            2190|          43.82|
++----------+----------------+---------------+
+
++----------------+----------+----------------+---------------+
+|facility_type   |city      |prises_en_charge|attente_moyenne|
++----------------+----------+----------------+---------------+
+|CENTRE_SANTE    |Casablanca|1321            |45.62          |
+|CHU             |Casablanca|827             |51.52          |
+|CLINIQUE        |Casablanca|1058            |28.77          |
+|HOPITAL_REGIONAL|Casablanca|1406            |49.86          |
+|CENTRE_SANTE    |Marrakech |1027            |44.1           |
+|CHU             |Marrakech |425             |53.9           |
+|CLINIQUE        |Marrakech |480             |30.55          |
+|HOPITAL_REGIONAL|Marrakech |1004            |50.69          |
+|CENTRE_SANTE    |Rabat     |441             |42.23          |
+|CHU             |Rabat     |993             |56.52          |
+|CLINIQUE        |Rabat     |475             |27.39          |
+|HOPITAL_REGIONAL|Rabat     |733             |51.31          |
+|CENTRE_SANTE    |Tanger    |678             |42.57          |
+|CHU             |Tanger    |552             |54.88          |
+|CLINIQUE        |Tanger    |551             |27.56          |
+|HOPITAL_REGIONAL|Tanger    |409             |52.89          |
++----------------+----------+----------------+---------------+
+
+répartition wait_band : {'long': 4397, 'court': 1395, 'moyen': 6588}
+[temps] wait_band UDF Python (1,2 M lignes): 1.04 s
+[temps] wait_band when/otherwise (1,2 M lignes): 0.33 s
+CARE_STARTED (dédoublonnés) : 12145 | sans ARRIVED associé : 0 | incohérents : 30 dont 30 conformes au motif « h*100+min »
++---------+-----------+------------+-----------+-----+
+| visit_id|facility_id|wait_minutes|wait_recalc|ecart|
++---------+-----------+------------+-----------+-----+
+|V-0000137|      F-024|         103|         63|   40|
+|V-0000782|      F-037|         125|         85|   40|
+|V-0001031|      F-001|         146|        106|   40|
+|V-0001075|      F-033|         159|        119|   40|
+|V-0002037|      F-024|         321|        201|  120|
+|V-0002132|      F-016|         105|         65|   40|
+|V-0002148|      F-015|         111|         71|   40|
+|V-0002333|      F-013|         102|         62|   40|
++---------+-----------+------------+-----------+-----+
+only showing top 8 rows
+
+[fenêtre] incohérents : 30 (doit égaler 30)
+dédoublonnage dropDuplicates(['visit_id','status']) : 50000 -> 49011 (989 doublons supprimés)
+[temps] écriture Silver Parquet: 3.87 s
+Silver relu : 49011 lignes, partitions : ['Casablanca', 'Marrakech', 'Rabat', 'Tanger']
++----------+----------------+---------------+
+|      city|prises_en_charge|attente_moyenne|
++----------+----------------+---------------+
+|Casablanca|            4524|          43.98|
+| Marrakech|            2882|          45.34|
+|     Rabat|            2585|          47.26|
+|    Tanger|            2154|          43.59|
++----------+----------------+---------------+
+
+== Parsed Logical Plan ==
+'Aggregate ['type], ['type, count(1) AS n#9683L, avg('wait_minutes) AS avg_wait#9685]
++- Project [facility_id#9608, visit_id#9606, patient_id#9607, city#9609, status#9610, priority#9611, wait_minutes#9612, department#9613, desk_id#9614, transfer_to#9615, event_time#9616, name#9629, city#9630, hospital_group#9631, type#9632, beds#9633, latitude#9634, longitude#9635]
+   +- Join Inner, (facility_id#9608 = facility_id#9628)
+      :- Filter (status#9610 = CARE_STARTED)
+      :  +- Relation [visit_id#9606,patient_id#9607,facility_id#9608,city#9609,status#9610,priority#9611,wait_minutes#9612,department#9613,desk_id#9614,transfer_to#9615,event_time#9616] json
+      +- Relation [facility_id#9628,name#9629,city#9630,hospital_group#9631,type#9632,beds#9633,latitude#9634,longitude#9635] json
+
+== Analyzed Logical Plan ==
+type: string, n: bigint, avg_wait: double
+Aggregate [type#9632], [type#9632, count(1) AS n#9683L, avg(wait_minutes#9612) AS avg_wait#9685]
++- Project [facility_id#9608, visit_id#9606, patient_id#9607, city#9609, status#9610, priority#9611, wait_minutes#9612, department#9613, desk_id#9614, transfer_to#9615, event_time#9616, name#9629, city#9630, hospital_group#9631, type#9632, beds#9633, latitude#9634, longitude#9635]
+   +- Join Inner, (facility_id#9608 = facility_id#9628)
+      :- Filter (status#9610 = CARE_STARTED)
+      :  +- Relation [visit_id#9606,patient_id#9607,facility_id#9608,city#9609,status#9610,priority#9611,wait_minutes#9612,department#9613,desk_id#9614,transfer_to#9615,event_time#9616] json
+      +- Relation [facility_id#9628,name#9629,city#9630,hospital_group#9631,type#9632,beds#9633,latitude#9634,longitude#9635] json
+
+== Optimized Logical Plan ==
+Aggregate [type#9632], [type#9632, count(1) AS n#9683L, avg(wait_minutes#9612) AS avg_wait#9685]
++- Project [wait_minutes#9612, type#9632]
+   +- Join Inner, (facility_id#9608 = facility_id#9628)
+      :- Project [facility_id#9608, wait_minutes#9612]
+      :  +- Filter ((isnotnull(status#9610) AND (status#9610 = CARE_STARTED)) AND isnotnull(facility_id#9608))
+      :     +- Relation [visit_id#9606,patient_id#9607,facility_id#9608,city#9609,status#9610,priority#9611,wait_minutes#9612,department#9613,desk_id#9614,transfer_to#9615,event_time#9616] json
+      +- Project [facility_id#9628, type#9632]
+         +- Filter isnotnull(facility_id#9628)
+            +- InMemoryRelation [facility_id#9628, name#9629, city#9630, hospital_group#9631, type#9632, beds#9633, latitude#9634, longitude#9635], StorageLevel(disk, memory, deserialized, 1 replicas)
+                  +- FileScan json [facility_id#96,name#97,city#98,hospital_group#99,type#100,beds#101,latitude#102,longitude#103] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/home/claude/urgencenet/data/facilities.json], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<facility_id:string,name:string,city:string,hospital_group:string,type:string,beds:int,lati...
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[type#9632], functions=[count(1), avg(wait_minutes#9612)], output=[type#9632, n#9683L, avg_wait#9685])
+   +- Exchange hashpartitioning(type#9632, 8), ENSURE_REQUIREMENTS, [plan_id=3491]
+      +- HashAggregate(keys=[type#9632], functions=[partial_count(1), partial_avg(wait_minutes#9612)], output=[type#9632, count#9812L, sum#9813, count#9814L])
+         +- Project [wait_minutes#9612, type#9632]
+            +- BroadcastHashJoin [facility_id#9608], [facility_id#9628], Inner, BuildRight, false
+               :- Project [facility_id#9608, wait_minutes#9612]
+               :  +- Filter ((isnotnull(status#9610) AND (status#9610 = CARE_STARTED)) AND isnotnull(facility_id#9608))
+               :     +- FileScan json [facility_id#9608,status#9610,wait_minutes#9612] Batched: false, DataFilters: [isnotnull(status#9610), (status#9610 = CARE_STARTED), isnotnull(facility_id#9608)], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/home/claude/urgencenet/data/urgences_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), EqualTo(status,CARE_STARTED), IsNotNull(facility_id)], ReadSchema: struct<facility_id:string,status:string,wait_minutes:int>
+               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3486]
+                  +- Filter isnotnull(facility_id#9628)
+                     +- InMemoryTableScan [facility_id#9628, type#9632], [isnotnull(facility_id#9628)]
+                           +- InMemoryRelation [facility_id#9628, name#9629, city#9630, hospital_group#9631, type#9632, beds#9633, latitude#9634, longitude#9635], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                 +- FileScan json [facility_id#96,name#97,city#98,hospital_group#99,type#100,beds#101,latitude#102,longitude#103] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[file:/home/claude/urgencenet/data/facilities.json], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<facility_id:string,name:string,city:string,hospital_group:string,type:string,beds:int,lati...
+
+
+stratégie par défaut : BroadcastHashJoin | forcée : SortMergeJoin
+[temps] pipeline_complet_dataframe (care+moyenne/ville, relecture du fichier): 0.51 s
+[ui] {'jobs': 86, 'stages_complete': 86, 'stages_skipped': 52, 'tasks': 180, 'shuffle_write_bytes': 5170029, 'shuffle_read_bytes': 5171213}
+[sortie] /home/claude/urgencenet/outputs/part3_sql_results.json
+Spark UI du driver : http://127.0.0.1:4040

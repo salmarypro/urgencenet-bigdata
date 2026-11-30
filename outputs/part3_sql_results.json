@@ -1,0 +1,204 @@
+{
+  "care_wait_by_city_raw": [
+    {
+      "city": "Casablanca",
+      "prises_en_charge": 4612,
+      "attente_moyenne": 44.1
+    },
+    {
+      "city": "Marrakech",
+      "prises_en_charge": 2936,
+      "attente_moyenne": 45.56
+    },
+    {
+      "city": "Rabat",
+      "prises_en_charge": 2642,
+      "attente_moyenne": 47.45
+    },
+    {
+      "city": "Tanger",
+      "prises_en_charge": 2190,
+      "attente_moyenne": 43.82
+    }
+  ],
+  "care_wait_by_type_city_raw": [
+    {
+      "facility_type": "CENTRE_SANTE",
+      "city": "Casablanca",
+      "prises_en_charge": 1321,
+      "attente_moyenne": 45.62
+    },
+    {
+      "facility_type": "CHU",
+      "city": "Casablanca",
+      "prises_en_charge": 827,
+      "attente_moyenne": 51.52
+    },
+    {
+      "facility_type": "CLINIQUE",
+      "city": "Casablanca",
+      "prises_en_charge": 1058,
+      "attente_moyenne": 28.77
+    },
+    {
+      "facility_type": "HOPITAL_REGIONAL",
+      "city": "Casablanca",
+      "prises_en_charge": 1406,
+      "attente_moyenne": 49.86
+    },
+    {
+      "facility_type": "CENTRE_SANTE",
+      "city": "Marrakech",
+      "prises_en_charge": 1027,
+      "attente_moyenne": 44.1
+    },
+    {
+      "facility_type": "CHU",
+      "city": "Marrakech",
+      "prises_en_charge": 425,
+      "attente_moyenne": 53.9
+    },
+    {
+      "facility_type": "CLINIQUE",
+      "city": "Marrakech",
+      "prises_en_charge": 480,
+      "attente_moyenne": 30.55
+    },
+    {
+      "facility_type": "HOPITAL_REGIONAL",
+      "city": "Marrakech",
+      "prises_en_charge": 1004,
+      "attente_moyenne": 50.69
+    },
+    {
+      "facility_type": "CENTRE_SANTE",
+      "city": "Rabat",
+      "prises_en_charge": 441,
+      "attente_moyenne": 42.23
+    },
+    {
+      "facility_type": "CHU",
+      "city": "Rabat",
+      "prises_en_charge": 993,
+      "attente_moyenne": 56.52
+    },
+    {
+      "facility_type": "CLINIQUE",
+      "city": "Rabat",
+      "prises_en_charge": 475,
+      "attente_moyenne": 27.39
+    },
+    {
+      "facility_type": "HOPITAL_REGIONAL",
+      "city": "Rabat",
+      "prises_en_charge": 733,
+      "attente_moyenne": 51.31
+    },
+    {
+      "facility_type": "CENTRE_SANTE",
+      "city": "Tanger",
+      "prises_en_charge": 678,
+      "attente_moyenne": 42.57
+    },
+    {
+      "facility_type": "CHU",
+      "city": "Tanger",
+      "prises_en_charge": 552,
+      "attente_moyenne": 54.88
+    },
+    {
+      "facility_type": "CLINIQUE",
+      "city": "Tanger",
+      "prises_en_charge": 551,
+      "attente_moyenne": 27.56
+    },
+    {
+      "facility_type": "HOPITAL_REGIONAL",
+      "city": "Tanger",
+      "prises_en_charge": 409,
+      "attente_moyenne": 52.89
+    }
+  ],
+  "wait_band_distribution": {
+    "long": 4397,
+    "court": 1395,
+    "moyen": 6588
+  },
+  "amplified_rows": 1238000,
+  "timings_s": {
+    "wait_band UDF Python (1,2 M lignes)": 2.287,
+    "wait_band when/otherwise (1,2 M lignes)": 0.912,
+    "écriture Silver Parquet": 10.38,
+    "pipeline_complet_dataframe (care+moyenne/ville, relecture du fichier)": 0.742
+  },
+  "consistency": {
+    "care_started": 12145,
+    "without_arrived": 0,
+    "inconsistent": 30,
+    "typo_pattern": 30,
+    "examples": [
+      {
+        "visit_id": "V-0000137",
+        "wait_minutes": 103,
+        "wait_recalc": 63
+      },
+      {
+        "visit_id": "V-0000782",
+        "wait_minutes": 125,
+        "wait_recalc": 85
+      },
+      {
+        "visit_id": "V-0001031",
+        "wait_minutes": 146,
+        "wait_recalc": 106
+      },
+      {
+        "visit_id": "V-0001075",
+        "wait_minutes": 159,
+        "wait_recalc": 119
+      },
+      {
+        "visit_id": "V-0002037",
+        "wait_minutes": 321,
+        "wait_recalc": 201
+      }
+    ]
+  },
+  "dedup": {
+    "before": 50000,
+    "after": 49011,
+    "removed": 989
+  },
+  "care_wait_by_city_clean": [
+    {
+      "city": "Casablanca",
+      "prises_en_charge": 4524,
+      "attente_moyenne": 43.98
+    },
+    {
+      "city": "Marrakech",
+      "prises_en_charge": 2882,
+      "attente_moyenne": 45.34
+    },
+    {
+      "city": "Rabat",
+      "prises_en_charge": 2585,
+      "attente_moyenne": 47.26
+    },
+    {
+      "city": "Tanger",
+      "prises_en_charge": 2154,
+      "attente_moyenne": 43.59
+    }
+  ],
+  "join_strategy_default": "BroadcastHashJoin",
+  "join_strategy_forced": "SortMergeJoin",
+  "spark_ui": {
+    "jobs": 86,
+    "stages_complete": 86,
+    "stages_skipped": 52,
+    "tasks": 254,
+    "shuffle_write_bytes": 5193936,
+    "shuffle_read_bytes": 5196264
+  }
+}

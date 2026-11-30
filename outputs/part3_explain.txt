@@ -1,0 +1,97 @@
+##### Plan avec seuil de broadcast par défaut (10 Mo)
+== Parsed Logical Plan ==
+'Aggregate ['type], ['type, count(1) AS n#9683L, avg('wait_minutes) AS avg_wait#9685]
++- Project [facility_id#9608, visit_id#9606, patient_id#9607, city#9609, status#9610, priority#9611, wait_minutes#9612, department#9613, desk_id#9614, transfer_to#9615, event_time#9616, name#9629, city#9630, hospital_group#9631, type#9632, beds#9633, latitude#9634, longitude#9635]
+   +- Join Inner, (facility_id#9608 = facility_id#9628)
+      :- Filter (status#9610 = CARE_STARTED)
+      :  +- Relation [visit_id#9606,patient_id#9607,facility_id#9608,city#9609,status#9610,priority#9611,wait_minutes#9612,department#9613,desk_id#9614,transfer_to#9615,event_time#9616] json
+      +- Relation [facility_id#9628,name#9629,city#9630,hospital_group#9631,type#9632,beds#9633,latitude#9634,longitude#9635] json
+
+== Analyzed Logical Plan ==
+type: string, n: bigint, avg_wait: double
+Aggregate [type#9632], [type#9632, count(1) AS n#9683L, avg(wait_minutes#9612) AS avg_wait#9685]
++- Project [facility_id#9608, visit_id#9606, patient_id#9607, city#9609, status#9610, priority#9611, wait_minutes#9612, department#9613, desk_id#9614, transfer_to#9615, event_time#9616, name#9629, city#9630, hospital_group#9631, type#9632, beds#9633, latitude#9634, longitude#9635]
+   +- Join Inner, (facility_id#9608 = facility_id#9628)
+      :- Filter (status#9610 = CARE_STARTED)
+      :  +- Relation [visit_id#9606,patient_id#9607,facility_id#9608,city#9609,status#9610,priority#9611,wait_minutes#9612,department#9613,desk_id#9614,transfer_to#9615,event_time#9616] json
+      +- Relation [facility_id#9628,name#9629,city#9630,hospital_group#9631,type#9632,beds#9633,latitude#9634,longitude#9635] json
+
+== Optimized Logical Plan ==
+Aggregate [type#9632], [type#9632, count(1) AS n#9683L, avg(wait_minutes#9612) AS avg_wait#9685]
++- Project [wait_minutes#9612, type#9632]
+   +- Join Inner, (facility_id#9608 = facility_id#9628)
+      :- Project [facility_id#9608, wait_minutes#9612]
+      :  +- Filter ((isnotnull(status#9610) AND (status#9610 = CARE_STARTED)) AND isnotnull(facility_id#9608))
+      :     +- Relation [visit_id#9606,patient_id#9607,facility_id#9608,city#9609,status#9610,priority#9611,wait_minutes#9612,department#9613,desk_id#9614,transfer_to#9615,event_time#9616] json
+      +- Project [facility_id#9628, type#9632]
+         +- Filter isnotnull(facility_id#9628)
+            +- InMemoryRelation [facility_id#9628, name#9629, city#9630, hospital_group#9631, type#9632, beds#9633, latitude#9634, longitude#9635], StorageLevel(disk, memory, deserialized, 1 replicas)
+                  +- FileScan json [facility_id#96,name#97,city#98,hospital_group#99,type#100,beds#101,latitude#102,longitude#103] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/reference/facilities.json], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<facility_id:string,name:string,city:string,hospital_group:string,type:string,beds:int,lati...
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[type#9632], functions=[count(1), avg(wait_minutes#9612)], output=[type#9632, n#9683L, avg_wait#9685])
+   +- Exchange hashpartitioning(type#9632, 8), ENSURE_REQUIREMENTS, [plan_id=3551]
+      +- HashAggregate(keys=[type#9632], functions=[partial_count(1), partial_avg(wait_minutes#9612)], output=[type#9632, count#9812L, sum#9813, count#9814L])
+         +- Project [wait_minutes#9612, type#9632]
+            +- BroadcastHashJoin [facility_id#9608], [facility_id#9628], Inner, BuildRight, false
+               :- Project [facility_id#9608, wait_minutes#9612]
+               :  +- Filter ((isnotnull(status#9610) AND (status#9610 = CARE_STARTED)) AND isnotnull(facility_id#9608))
+               :     +- FileScan json [facility_id#9608,status#9610,wait_minutes#9612] Batched: false, DataFilters: [isnotnull(status#9610), (status#9610 = CARE_STARTED), isnotnull(facility_id#9608)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/urgences_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), EqualTo(status,CARE_STARTED), IsNotNull(facility_id)], ReadSchema: struct<facility_id:string,status:string,wait_minutes:int>
+               +- BroadcastExchange HashedRelationBroadcastMode(List(input[0, string, false]),false), [plan_id=3546]
+                  +- Filter isnotnull(facility_id#9628)
+                     +- InMemoryTableScan [facility_id#9628, type#9632], [isnotnull(facility_id#9628)]
+                           +- InMemoryRelation [facility_id#9628, name#9629, city#9630, hospital_group#9631, type#9632, beds#9633, latitude#9634, longitude#9635], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                 +- FileScan json [facility_id#96,name#97,city#98,hospital_group#99,type#100,beds#101,latitude#102,longitude#103] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/reference/facilities.json], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<facility_id:string,name:string,city:string,hospital_group:string,type:string,beds:int,lati...
+
+
+
+##### Plan avec spark.sql.autoBroadcastJoinThreshold=-1 (force SortMergeJoin)
+== Parsed Logical Plan ==
+'Aggregate ['type], ['type, count(1) AS n#9892L, avg('wait_minutes) AS avg_wait#9894]
++- Project [facility_id#9817, visit_id#9815, patient_id#9816, city#9818, status#9819, priority#9820, wait_minutes#9821, department#9822, desk_id#9823, transfer_to#9824, event_time#9825, name#9838, city#9839, hospital_group#9840, type#9841, beds#9842, latitude#9843, longitude#9844]
+   +- Join Inner, (facility_id#9817 = facility_id#9837)
+      :- Filter (status#9819 = CARE_STARTED)
+      :  +- Relation [visit_id#9815,patient_id#9816,facility_id#9817,city#9818,status#9819,priority#9820,wait_minutes#9821,department#9822,desk_id#9823,transfer_to#9824,event_time#9825] json
+      +- Relation [facility_id#9837,name#9838,city#9839,hospital_group#9840,type#9841,beds#9842,latitude#9843,longitude#9844] json
+
+== Analyzed Logical Plan ==
+type: string, n: bigint, avg_wait: double
+Aggregate [type#9841], [type#9841, count(1) AS n#9892L, avg(wait_minutes#9821) AS avg_wait#9894]
++- Project [facility_id#9817, visit_id#9815, patient_id#9816, city#9818, status#9819, priority#9820, wait_minutes#9821, department#9822, desk_id#9823, transfer_to#9824, event_time#9825, name#9838, city#9839, hospital_group#9840, type#9841, beds#9842, latitude#9843, longitude#9844]
+   +- Join Inner, (facility_id#9817 = facility_id#9837)
+      :- Filter (status#9819 = CARE_STARTED)
+      :  +- Relation [visit_id#9815,patient_id#9816,facility_id#9817,city#9818,status#9819,priority#9820,wait_minutes#9821,department#9822,desk_id#9823,transfer_to#9824,event_time#9825] json
+      +- Relation [facility_id#9837,name#9838,city#9839,hospital_group#9840,type#9841,beds#9842,latitude#9843,longitude#9844] json
+
+== Optimized Logical Plan ==
+Aggregate [type#9841], [type#9841, count(1) AS n#9892L, avg(wait_minutes#9821) AS avg_wait#9894]
++- Project [wait_minutes#9821, type#9841]
+   +- Join Inner, (facility_id#9817 = facility_id#9837)
+      :- Project [facility_id#9817, wait_minutes#9821]
+      :  +- Filter ((isnotnull(status#9819) AND (status#9819 = CARE_STARTED)) AND isnotnull(facility_id#9817))
+      :     +- Relation [visit_id#9815,patient_id#9816,facility_id#9817,city#9818,status#9819,priority#9820,wait_minutes#9821,department#9822,desk_id#9823,transfer_to#9824,event_time#9825] json
+      +- Project [facility_id#9837, type#9841]
+         +- Filter isnotnull(facility_id#9837)
+            +- InMemoryRelation [facility_id#9837, name#9838, city#9839, hospital_group#9840, type#9841, beds#9842, latitude#9843, longitude#9844], StorageLevel(disk, memory, deserialized, 1 replicas)
+                  +- FileScan json [facility_id#96,name#97,city#98,hospital_group#99,type#100,beds#101,latitude#102,longitude#103] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/reference/facilities.json], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<facility_id:string,name:string,city:string,hospital_group:string,type:string,beds:int,lati...
+
+== Physical Plan ==
+AdaptiveSparkPlan isFinalPlan=false
++- HashAggregate(keys=[type#9841], functions=[count(1), avg(wait_minutes#9821)], output=[type#9841, n#9892L, avg_wait#9894])
+   +- Exchange hashpartitioning(type#9841, 8), ENSURE_REQUIREMENTS, [plan_id=3591]
+      +- HashAggregate(keys=[type#9841], functions=[partial_count(1), partial_avg(wait_minutes#9821)], output=[type#9841, count#10021L, sum#10022, count#10023L])
+         +- Project [wait_minutes#9821, type#9841]
+            +- SortMergeJoin [facility_id#9817], [facility_id#9837], Inner
+               :- Sort [facility_id#9817 ASC NULLS FIRST], false, 0
+               :  +- Exchange hashpartitioning(facility_id#9817, 8), ENSURE_REQUIREMENTS, [plan_id=3583]
+               :     +- Project [facility_id#9817, wait_minutes#9821]
+               :        +- Filter ((isnotnull(status#9819) AND (status#9819 = CARE_STARTED)) AND isnotnull(facility_id#9817))
+               :           +- FileScan json [facility_id#9817,status#9819,wait_minutes#9821] Batched: false, DataFilters: [isnotnull(status#9819), (status#9819 = CARE_STARTED), isnotnull(facility_id#9817)], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/history/urgences_history.jsonl], PartitionFilters: [], PushedFilters: [IsNotNull(status), EqualTo(status,CARE_STARTED), IsNotNull(facility_id)], ReadSchema: struct<facility_id:string,status:string,wait_minutes:int>
+               +- Sort [facility_id#9837 ASC NULLS FIRST], false, 0
+                  +- Exchange hashpartitioning(facility_id#9837, 8), ENSURE_REQUIREMENTS, [plan_id=3584]
+                     +- Filter isnotnull(facility_id#9837)
+                        +- InMemoryTableScan [facility_id#9837, type#9841], [isnotnull(facility_id#9837)]
+                              +- InMemoryRelation [facility_id#9837, name#9838, city#9839, hospital_group#9840, type#9841, beds#9842, latitude#9843, longitude#9844], StorageLevel(disk, memory, deserialized, 1 replicas)
+                                    +- FileScan json [facility_id#96,name#97,city#98,hospital_group#99,type#100,beds#101,latitude#102,longitude#103] Batched: false, DataFilters: [], Format: JSON, Location: InMemoryFileIndex(1 paths)[s3a://lake/bronze/reference/facilities.json], PartitionFilters: [], PushedFilters: [], ReadSchema: struct<facility_id:string,name:string,city:string,hospital_group:string,type:string,beds:int,lati...
+

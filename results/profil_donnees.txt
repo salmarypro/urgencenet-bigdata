@@ -1,0 +1,65 @@
+== Volumes ==
+événements bruts : 50000 | passages : 12477
+doublons (visit_id,status) : 989 (1.98%)
+après dédoublonnage : 49011
+doublons strictement identiques : 989
+{'ARRIVED': 12477, 'TRIAGED': 12469, 'CARE_STARTED': 12145, 'DISCHARGED': 11338, 'TRANSFERRED': 582}
+
+== Cohérence cycle de vie ==
+visites sans TRIAGED : 8 | sans CARE_STARTED : 332 | sans issue (DISCHARGED/TRANSFERRED) : 557
+départs sans prise en charge (LWBS) : 324
+
+== wait_minutes vs recalcul (ARRIVED -> CARE_STARTED) ==
+CARE_STARTED : 12145 | incohérents : 30
+           wait_minutes  recalc
+visit_id                       
+V-0000137         103.0      63
+V-0000782         125.0      85
+V-0001031         146.0     106
+V-0001075         159.0     119
+V-0002132         105.0      65
+V-0002148         111.0      71
+V-0002037         321.0     201
+V-0002333         102.0      62
+moyenne wait_minutes brute : 45.05 | recalculée : 44.93
+max wait brut : 321.0 | max recalc : 300
+
+== Retards de réception ==
+(non observable dans le fichier : event_time = heure métier, l'ordre du fichier = ordre d'arrivée)
+événements hors ordre : 3156 | retard max (min) : 15.2 | > 10 min : 833 | > 15 min : 1
+
+== Transferts ==
+TRANSFERRED : 582
+auto-transferts : 3 | destination inconnue : 4 ['F-042', 'F-045', 'F-046']
+transferts inter-groupes : 55 | vers un CHU : 45 | vers NON-CHU (interdit) : 10
+        visit_id patient_id facility_id transfer_to                event_time
+2580   V-0000434    P-13808       F-026       F-013 2026-11-09 13:15:07+00:00
+7739   V-0001884    P-10665       F-026       F-013 2026-11-10 05:36:52+00:00
+12384  V-0002963    P-17645       F-015       F-010 2026-11-10 19:02:57+00:00
+15030  V-0003689    P-13479       F-026       F-013 2026-11-11 04:00:20+00:00
+23754  V-0005545    P-07592       F-026       F-013 2026-11-12 11:45:21+00:00
+28513  V-0006953    P-14267       F-026       F-013 2026-11-12 23:07:11+00:00
+34521  V-0008298    P-13572       F-026       F-013 2026-11-13 19:20:04+00:00
+36945  V-0009002    P-00422       F-015       F-014 2026-11-14 03:48:33+00:00
+40874  V-0009983    P-04502       F-026       F-013 2026-11-14 17:12:43+00:00
+46835  V-0011473    P-12924       F-026       F-013 2026-11-15 13:55:41+00:00
+
+== Patients à nombreux transferts ==
+patients avec >=4 transferts : 3 {'P-08942': 9, 'P-07906': 8, 'P-17645': 4}
+patients avec 3 transferts : 5
+
+== Boucles A->B->A (même patient) ==
+boucles (patient, A, B) : 34 | paires : [('F-001', 'F-004'), ('F-001', 'F-005'), ('F-001', 'F-010'), ('F-001', 'F-013'), ('F-001', 'F-014'), ('F-001', 'F-015'), ('F-005', 'F-014'), ('F-010', 'F-015'), ('F-014', 'F-015'), ('F-015', 'F-016'), ('F-015', 'F-019'), ('F-015', 'F-020'), ('F-015', 'F-023'), ('F-015', 'F-024'), ('F-024', 'F-025'), ('F-024', 'F-028'), ('F-031', 'F-032'), ('F-031', 'F-033'), ('F-031', 'F-037')]
+patients concernés : ['P-00422', 'P-00521', 'P-00572', 'P-01314', 'P-03048', 'P-03152', 'P-03385', 'P-04264', 'P-04411', 'P-04440', 'P-05897', 'P-06209', 'P-06317', 'P-09836', 'P-10098', 'P-10107', 'P-11381', 'P-12048', 'P-12632', 'P-13187', 'P-14435', 'P-14656', 'P-15713', 'P-15816', 'P-16713', 'P-16724', 'P-17165', 'P-17209', 'P-17645', 'P-18066', 'P-18424']
+
+== Patients admis dans >=4 établissements ==
+{'P-08942': 9, 'P-07906': 7, 'P-05364': 7, 'P-14322': 6, 'P-07172': 6, 'P-00293': 6, 'P-02498': 5, 'P-02483': 5}
+patients >=4 établissements distincts : 228
+
+== Graphe établissement -> établissement ==
+noeuds : 40 | arêtes distinctes : 165
+top in-degree pondéré : {'F-001': (123, 'CHU', 'GHT-Atlantique'), 'F-031': (97, 'CHU', 'GHT-Sud'), 'F-015': (64, 'CHU', 'GHT-Nord'), 'F-027': (52, 'CLINIQUE', 'GHT-Nord'), 'F-024': (47, 'CHU', 'GHT-Nord'), 'F-013': (30, 'HOPITAL_REGIONAL', 'GHT-Atlantique')}
+top out-degree pondéré : {'F-032': (31, 'HOPITAL_REGIONAL'), 'F-010': (30, 'CENTRE_SANTE'), 'F-014': (29, 'HOPITAL_REGIONAL'), 'F-038': (24, 'CENTRE_SANTE'), 'F-013': (24, 'HOPITAL_REGIONAL')}
+GHT-Atlantique part du 1er récepteur non-CHU : 13.7% F-013 HOPITAL_REGIONAL
+GHT-Nord part du 1er récepteur non-CHU : 24.1% F-027 CLINIQUE
+GHT-Sud part du 1er récepteur non-CHU : 17.9% F-032 HOPITAL_REGIONAL

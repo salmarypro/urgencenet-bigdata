@@ -1,0 +1,257 @@
+{
+  "thresholds": {
+    "MIN_TRANSFERS_PER_PATIENT": 4,
+    "HUB_SHARE_MIN": 0.25,
+    "HUB_MIN_COUNT": 10,
+    "MIN_SPONTANEOUS_FACILITIES": 3,
+    "MIN_SPONTANEOUS_VISITS": 8,
+    "R5_naive_flagged": 165,
+    "LOOP_MAX_GAP_H": 48,
+    "TRANSFER_WINDOW_H": 6
+  },
+  "evaluation": {
+    "R1_chain_patients": {
+      "flagged": 3,
+      "truth": 2,
+      "true_positives": 2,
+      "false_positives": [
+        "P-17645"
+      ],
+      "missed": [],
+      "precision": 0.667,
+      "recall": 1.0
+    },
+    "R2_loop_pair": {
+      "flagged": 2,
+      "truth": 2,
+      "true_positives": 2,
+      "false_positives": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R3_hub": {
+      "flagged": 1,
+      "truth": 1,
+      "true_positives": 1,
+      "false_positives": [],
+      "missed": [],
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "R4_cross_non_chu": {
+      "flagged": 3,
+      "truth": 1,
+      "true_positives": 1,
+      "false_positives": [
+        "('F-015', 'F-010')",
+        "('F-015', 'F-014')"
+      ],
+      "missed": [],
+      "precision": 0.333,
+      "recall": 1.0
+    },
+    "R5_nomad_patient": {
+      "flagged": 2,
+      "truth": 1,
+      "true_positives": 1,
+      "false_positives": [
+        "P-05364"
+      ],
+      "missed": [],
+      "precision": 0.5,
+      "recall": 1.0
+    }
+  },
+  "loops_total": 34,
+  "loops_non_chu": 10,
+  "r4_return_cases": 2,
+  "r6": [
+    [
+      "V-0002112",
+      "DESTINATION_INCONNUE"
+    ],
+    [
+      "V-0002510",
+      "AUTO_TRANSFERT"
+    ],
+    [
+      "V-0004907",
+      "DESTINATION_INCONNUE"
+    ],
+    [
+      "V-0006286",
+      "AUTO_TRANSFERT"
+    ],
+    [
+      "V-0007756",
+      "DESTINATION_INCONNUE"
+    ],
+    [
+      "V-0010280",
+      "AUTO_TRANSFERT"
+    ],
+    [
+      "V-0011001",
+      "DESTINATION_INCONNUE"
+    ]
+  ],
+  "cases": [
+    [
+      "GHT-Nord",
+      "R1_CHAINE_TRANSFERTS",
+      "P-08942",
+      "9 transferts (seuil 4) du 2026-11-11 15:50:16 au 2026-11-15 12:47:16"
+    ],
+    [
+      "GHT-Atlantique",
+      "R1_CHAINE_TRANSFERTS",
+      "P-07906",
+      "8 transferts (seuil 4) du 2026-11-09 14:22:29 au 2026-11-13 07:55:04"
+    ],
+    [
+      "GHT-Atlantique",
+      "R1_CHAINE_TRANSFERTS",
+      "P-17645",
+      "4 transferts (seuil 4) du 2026-11-10 12:27:53 au 2026-11-12 21:13:54"
+    ],
+    [
+      "GHT-Atlantique",
+      "R2_BOUCLE_NON_CHU",
+      "P-09836",
+      "F-014->F-005->F-014 (HOPITAL_REGIONAL/CLINIQUE) en < 48 h"
+    ],
+    [
+      "GHT-Atlantique",
+      "R2_BOUCLE_NON_CHU",
+      "P-00521",
+      "F-014->F-005->F-014 (HOPITAL_REGIONAL/CLINIQUE) en < 48 h"
+    ],
+    [
+      "GHT-Atlantique",
+      "R2_BOUCLE_NON_CHU",
+      "P-16713",
+      "F-014->F-005->F-014 (HOPITAL_REGIONAL/CLINIQUE) en < 48 h"
+    ],
+    [
+      "GHT-Atlantique",
+      "R2_BOUCLE_NON_CHU",
+      "P-04264",
+      "F-014->F-005->F-014 (HOPITAL_REGIONAL/CLINIQUE) en < 48 h"
+    ],
+    [
+      "GHT-Atlantique",
+      "R2_BOUCLE_NON_CHU",
+      "P-15713",
+      "F-014->F-005->F-014 (HOPITAL_REGIONAL/CLINIQUE) en < 48 h"
+    ],
+    [
+      "GHT-Atlantique",
+      "R2_BOUCLE_NON_CHU",
+      "P-15713",
+      "F-005->F-014->F-005 (CLINIQUE/HOPITAL_REGIONAL) en < 48 h"
+    ],
+    [
+      "GHT-Atlantique",
+      "R2_BOUCLE_NON_CHU",
+      "P-03385",
+      "F-014->F-005->F-014 (HOPITAL_REGIONAL/CLINIQUE) en < 48 h"
+    ],
+    [
+      "GHT-Atlantique",
+      "R2_BOUCLE_NON_CHU",
+      "P-15816",
+      "F-014->F-005->F-014 (HOPITAL_REGIONAL/CLINIQUE) en < 48 h"
+    ],
+    [
+      "GHT-Atlantique",
+      "R2_BOUCLE_NON_CHU",
+      "P-17645",
+      "F-014->F-005->F-014 (HOPITAL_REGIONAL/CLINIQUE) en < 48 h"
+    ],
+    [
+      "GHT-Atlantique",
+      "R2_BOUCLE_NON_CHU",
+      "P-03385",
+      "F-005->F-014->F-005 (CLINIQUE/HOPITAL_REGIONAL) en < 48 h"
+    ],
+    [
+      "GHT-Nord",
+      "R3_ETABLISSEMENT_AIMANT",
+      "F-027",
+      "Clinique Marshan (CLINIQUE) reçoit 52/191 transferts du groupe = 27%"
+    ],
+    [
+      "GHT-Nord",
+      "R4_INTERGROUPE_NON_CHU",
+      "F-026->F-013",
+      "8 transferts vers un HOPITAL_REGIONAL d'un autre groupe (8 patients)"
+    ],
+    [
+      "GHT-Nord",
+      "R4_INTERGROUPE_NON_CHU",
+      "F-015->F-014",
+      "1 transferts vers un HOPITAL_REGIONAL d'un autre groupe (1 patients)"
+    ],
+    [
+      "GHT-Nord",
+      "R4_INTERGROUPE_NON_CHU",
+      "F-015->F-010",
+      "1 transferts vers un CENTRE_SANTE d'un autre groupe (1 patients)"
+    ],
+    [
+      "GHT-Atlantique",
+      "R5_ADMISSIONS_MULTIPLES",
+      "P-13872",
+      "4 établissements distincts sans transfert préalable (12 passages)"
+    ],
+    [
+      "GHT-Atlantique",
+      "R5_ADMISSIONS_MULTIPLES",
+      "P-05364",
+      "7 établissements distincts sans transfert préalable (9 passages)"
+    ],
+    [
+      "GHT-Nord",
+      "R6_INCOHERENCE_DONNEES",
+      "V-0002112",
+      "DESTINATION_INCONNUE : F-015->F-042"
+    ],
+    [
+      "GHT-Nord",
+      "R6_INCOHERENCE_DONNEES",
+      "V-0002510",
+      "AUTO_TRANSFERT : F-019->F-019"
+    ],
+    [
+      "GHT-Sud",
+      "R6_INCOHERENCE_DONNEES",
+      "V-0004907",
+      "DESTINATION_INCONNUE : F-034->F-045"
+    ],
+    [
+      "GHT-Atlantique",
+      "R6_INCOHERENCE_DONNEES",
+      "V-0006286",
+      "AUTO_TRANSFERT : F-001->F-001"
+    ],
+    [
+      "GHT-Atlantique",
+      "R6_INCOHERENCE_DONNEES",
+      "V-0007756",
+      "DESTINATION_INCONNUE : F-014->F-045"
+    ],
+    [
+      "GHT-Atlantique",
+      "R6_INCOHERENCE_DONNEES",
+      "V-0010280",
+      "AUTO_TRANSFERT : F-001->F-001"
+    ],
+    [
+      "GHT-Nord",
+      "R6_INCOHERENCE_DONNEES",
+      "V-0011001",
+      "DESTINATION_INCONNUE : F-015->F-046"
+    ]
+  ]
+}

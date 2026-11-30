@@ -1,0 +1,77 @@
+boucles avec un CHU (retour légitime) : 24 | sans CHU : 10
+              n  patients     med_h
+pair                               
+F-005-F-014  10         8  2.079167
+délai médian boucle avec CHU (h) : 4.37
+
+-- chaînes de transferts (même patient, écart < 6 h entre deux transferts consécutifs)
+P-08942 [('F-026>F-017', '11 15h50'), ('F-017>F-022', '11 20h10'), ('F-022>F-029', '11 23h22'), ('F-029>F-019', '12 05h09'), ('F-019>F-015', '12 09h07'), ('F-016>F-017', '15 01h04'), ('F-017>F-018', '15 03h12'), ('F-018>F-026', '15 05h55'), ('F-026>F-020', '15 12h47')]
+P-07906 [('F-008>F-004', '09 14h22'), ('F-004>F-010', '09 16h30'), ('F-010>F-003', '09 19h27'), ('F-003>F-013', '09 20h56'), ('F-010>F-003', '13 02h02'), ('F-003>F-004', '13 04h02'), ('F-004>F-007', '13 05h39'), ('F-007>F-001', '13 07h55')]
+P-17645 [('F-010>F-015', '10 12h27'), ('F-015>F-010', '10 19h02'), ('F-014>F-005', '12 19h47'), ('F-005>F-014', '12 21h13')]
+patients chaîne>=4 : {'P-07906': 4, 'P-08942': 5}
+
+-- patients par nb d'établissements distincts (admissions directes, hors transfert)
+{'P-05364': 7, 'P-00293': 6, 'P-14322': 6, 'P-06354': 5, 'P-07172': 5, 'P-16673': 5}
+      facility_id           department                event_time
+7639        F-001    Médecine générale 2026-11-10 04:44:10+00:00
+11596       F-005        Traumatologie 2026-11-10 17:10:19+00:00
+14768       F-008        Traumatologie 2026-11-11 01:49:17+00:00
+19311       F-014  Chirurgie viscérale 2026-11-11 18:12:27+00:00
+27642       F-003          Cardiologie 2026-11-12 20:47:49+00:00
+29816       F-008            Pédiatrie 2026-11-13 07:12:31+00:00
+31886       F-005        Traumatologie 2026-11-13 13:17:56+00:00
+34200       F-010            Pédiatrie 2026-11-13 18:39:41+00:00
+40699       F-007    Médecine générale 2026-11-14 16:50:20+00:00
+{'ARRIVED': 9, 'CARE_STARTED': 9, 'DISCHARGED': 9, 'TRIAGED': 9}
+
+-- réception par groupe : part du récepteur vs part des lits (hors CHU)
+GHT-Atlantique n= 96 {'F-010': 6.18, 'F-005': 2.83, 'F-007': 1.37}
+GHT-Nord n= 105 {'F-027': 11.9, 'F-023': 1.72, 'F-022': 1.72}
+GHT-Sud n= 43 {'F-037': 1.72, 'F-032': 1.52, 'F-033': 1.25}
+Traceback (most recent call last):
+  File "<stdin>", line 7, in <module>
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/groupby/generic.py", line 2291, in aggregate
+    result = op.agg()
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/apply.py", line 294, in agg
+    return self.agg_dict_like()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/apply.py", line 511, in agg_dict_like
+    return self.agg_or_apply_dict_like(op_name="agg")
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/apply.py", line 1677, in agg_or_apply_dict_like
+    result_index, result_data = self.compute_dict_like(
+                                ~~~~~~~~~~~~~~~~~~~~~~^
+        op_name, selected_obj, selection, kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/apply.py", line 550, in compute_dict_like
+    func = self.normalize_dictlike_arg(op_name, selected_obj, func)
+  File "/usr/local/lib/python3.13/site-packages/pandas/core/apply.py", line 762, in normalize_dictlike_arg
+    raise KeyError(f"Label(s) {list(cols)} do not exist")
+KeyError: "Label(s) ['priority'] do not exist"
+
+-- candidats scénario e (toutes visites: Médecine générale, prio>=4, hors CHU)
+             n  nf   mg  lowprio  nochu  ncity
+patient_id                                    
+P-13872     12   4  1.0      1.0    1.0      1
+P-12070      3   3  1.0      1.0    1.0      2
+P-06122      2   2  1.0      1.0    1.0      1
+P-12986      2   1  1.0      1.0    1.0      1
+P-11464      2   2  1.0      1.0    1.0      1
+      facility_id  priority            event_time
+482         F-005       4.0  2026-11-09T10:46:02Z
+1408        F-005       4.0  2026-11-09T19:41:09Z
+2286        F-010       4.0  2026-11-10T10:37:59Z
+3310        F-002       5.0  2026-11-10T20:09:33Z
+4430        F-002       5.0  2026-11-11T13:28:13Z
+5294        F-007       5.0  2026-11-11T22:30:32Z
+6473        F-007       5.0  2026-11-12T16:35:13Z
+7589        F-005       5.0  2026-11-13T09:32:32Z
+8826        F-010       4.0  2026-11-13T20:51:28Z
+9791        F-005       4.0  2026-11-14T13:06:08Z
+10741       F-002       4.0  2026-11-14T22:18:21Z
+11882       F-007       5.0  2026-11-15T15:49:23Z
+
+Distribution du nb de visites/patient (semaine) : {1: 4133, 2: 1991, 3: 797, 4: 282, 5: 111, 6: 34, 7: 6, 9: 1, 10: 1, 11: 1, 12: 1}
+patients >=3 établissements distincts : 945 | >=4 : 228 | >=5 : 57
